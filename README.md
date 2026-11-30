@@ -104,26 +104,17 @@ Replace `main_loop` in `FST_main_program.asm`, or `main_loop` and the drawing in
 
 ## Build / Run
 
-**You need [KickAssembler 5.25](https://theweb.dk/KickAssembler/Main.html#frontpage)**, Java to run it, and Python for the build script and tests.
+**You need [KickAssembler 5.25](https://theweb.dk/KickAssembler/Main.html#frontpage)**, and Java to run it. On Windows, run:
 
-    python build.py         builds fst.prg, fsb.prg (with .vs symbol files) and FULLSCRN.d64
+    build.bat               builds fst.prg, fsb.prg (with .vs symbol files) and FULLSCRN.d64
 
-Set the `KICKASS` environment variable if `KickAss.jar` is not where `build.py` looks. The build runs `fst.asm`, `fsb.asm` and then `fullscrn.asm`, which puts the two programs on the disk. It stops with a message if a program does not fit, or if a layout that the timing relies on has moved.
+Set the `KICKASS` environment variable if `KickAss.jar` is not where `build.bat` looks. The build runs `fst.asm`, `fsb.asm` and then `fullscrn.asm`, which puts the two programs on the disk. It stops with a message if a program does not fit, or if a layout that the timing relies on has moved.
 
 | Files | Hold |
 |---|---|
 | `FST_frame_timer.asm`, `FST_runtime_constants.asm`, `FST_runtime_memory.asm` | The frame timer and what both programs share. Each root file gives the timer its three hooks and its periods (`FST_hooks`) |
 | `fst.asm` and the other `FST_` files | Full Screen Text |
 | `fsb.asm` and the `FSB_` files | Full Screen Bitmap |
-
-The tests drive `xvic` from Python. Run them from `tests/` with `python -I`; their tool paths are at the top of `vice_tool.py` and `vice_run.py`. They compare `xvic` screenshots, which are of whole raster lines and so reach further right than the window does. `screen_check.py` therefore holds the part that the window shows (`VISIBLE`), measured from the window itself, and both display tests require the display to fill it.
-
-| Script | Checks |
-|---|---|
-| `screen_check.py` | FST pixel by pixel: its page against a word wrap done by the test, then random characters and colours; the time to spare in the PAL colour swaps; CPU time. `autostart` checks it from the disk, unexpanded and with 3K to 24K. `control` checks that each PAL swap is needed by its rows and no others |
-| `bitmap_check.py` | FSB pixel by pixel: random plots that run out of cells, and a clear; every picture of a whole cycle of the demo; screenshots of the running demo, for tearing; each change of shape; the frame rate. `autostart` checks it from the disk with 8K to 24K |
-| `timer_check.py` | The frame interrupt in both programs comes soon after the start of its raster line, and does not drift |
-| `reopen_test.py` | The display window cannot be opened twice in a frame |
 
 # Who is 8-Bit Guru?
 
